@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DigitalTwin Health — The Future of Personalized Medicine</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #020617;
+    --surface: rgba(15, 23, 42, 0.6);
+    --primary: #00c8ff;
+    --secondary: #00ffaa;
+    --text: #f1f5f9;
+    --text-dim: #94a3b8;
+    --accent: #9b72ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* Animated Background */
+  .bg-glow {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(0, 200, 255, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(0, 255, 170, 0.1) 0%, transparent 40%);
+    z-index: -1;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+  }
+
+  .logo span { color: var(--primary); }
+
+  .nav-links {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-dim);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--primary); }
+
+  .btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #000;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 200, 255, 0.3);
+  }
+
+  .hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 1rem;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to right, #fff, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+  }
+
+  .features {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    background: var(--surface);
+    padding: 3rem 2rem;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .feature-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+  }
+
+  .cta-section {
+    padding: 8rem 4rem;
+    text-align: center;
+    background: linear-gradient(to bottom, transparent, rgba(155, 114, 255, 0.05), transparent);
+  }
+
+  .cta-card {
+    background: linear-gradient(135deg, rgba(0, 200, 255, 0.1), rgba(0, 255, 170, 0.1));
+    padding: 5rem;
+    border-radius: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .cta-card h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Architecture Section */
+  .architecture {
+    padding: 8rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .arch-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .arch-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+  }
+
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .arch-card {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .arch-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+    background: rgba(15, 23, 42, 0.8);
+  }
+
+  .arch-num {
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--bg);
+    background: var(--primary);
+    padding: 0.2rem 0.8rem;
+    border-radius: 8px;
+  }
+
+  .arch-card h3 {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .arch-card p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .arch-tag {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--secondary);
+    background: rgba(0, 255, 170, 0.1);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  footer {
+    padding: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.5rem 2rem; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 3rem; }
+    .features { grid-template-columns: 1fr; padding: 4rem 2rem; }
+    .cta-card { padding: 3rem 1.5rem; }
+    .cta-card h2 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<nav>
+  <div class="logo">DigitalTwin<span>Health</span></div>
+  <ul class="nav-links">
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#features">Technology</a></li>
+    <li><a href="#about">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a href="auth.html" class="btn btn-primary">Start Simulation</a>
+</nav>
+
+<section class="hero">
+  <h1>Your Health.<br>Visualized. Predicted.</h1>
+  <p>The world's first AI-powered healthcare platform that creates a digital twin of your body to simulate future health outcomes and prevent disease.</p>
+  <div style="display: flex; gap: 1rem;">
+    <a href="auth.html" class="btn btn-primary">Create Your Twin</a>
+    <a href="#" class="btn" style="color: var(--text); border: 1px solid rgba(255,255,255,0.1)">Watch Demo</a>
+  </div>
+</section>
+
+<section id="architecture" class="architecture">
+  <div class="arch-header">
+    <h2>From Data to Clinical Insights</h2>
+    <p style="color: var(--text-dim); max-width: 600px; margin: 0 auto;">Our 8-layer architecture transforms raw health data into actionable AI-powered recommendations.</p>
+  </div>
+  <div class="arch-grid">
+    <div class="arch-card">
+      <div class="arch-num">01</div>
+      <h3>Data Collection</h3>
+      <p>Real-time streaming from wearables, EHR systems, labs, imaging, and patient inputs. FHIR-compliant integration.</p>
+      <div class="arch-tag">📡 Wearables + EHR + Labs</div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-num">02</div>
+      <h3>Data Processing</h3>
+      <p>Automated validation, cleaning, and de-identification. Outlier detection ensures data quality at 99.2% completeness.</p>
+      <div class="arch-tag">✓ Validated • Cleaned</div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-num">03</div>
+      <h3>Digital Twin Creation</h3>
+      <p>Build a 360° patient model from demographics, genetics, vitals, behaviors. Continuously updated.</p>
+      <div class="arch-tag">👤 360° Patient Profile</div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-num">04</div>
+      <h3>Risk Prediction</h3>
+      <p>Ensemble ML models predict 20+ disease risks with 6-12 month horizons. XGBoost & Neural Networks.</p>
+      <div class="arch-tag">📊 Risk Scores (6mo forecast)</div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-num">05</div>
+      <h3>AI Explanation</h3>
+      <p>SHAP values break down what features drive each prediction. LLM generates patient-friendly explanations.</p>
+      <div class="arch-tag">💡 "Why is risk 61%?"</div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-num">06</div>
+      <h3>Care Planning</h3>
+      <p>Reinforcement Learning agents design personalized treatment protocols based on outcomes.</p>
+      <div class="arch-tag">📋 Personalized Care Plan</div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-num">07</div>
+      <h3>Clinical Alerts</h3>
+      <p>Intelligent alert system with severity ranking. Actionable recommendations prioritized by urgency.</p>
+      <div class="arch-tag">⚠️ Smart Alert System</div>
+    </div>
+    <div class="arch-card">
+      <div class="arch-num">08</div>
+      <h3>Continuous Learning</h3>
+      <p>Models retrain daily. Federated learning enables knowledge sharing across hospitals privately.</p>
+      <div class="arch-tag">🔄 Retrain • Federated</div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="features">
+  <div class="feature-card">
+    <span class="feature-icon">🧬</span>
+    <h3>Digital Twin Engine</h3>
+    <p>A continuous, living simulation of your biological state updated by real-time wearable data and clinical records.</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🔮</span>
+    <h3>Predictive Analytics</h3>
+    <p>Our ensemble ML models predict potential health risks up to 10 years in advance with 94.2% accuracy.</p>
+  </div>
+  <div class="feature-card">
+    <span class="feature-icon">🧪</span>
+    <h3>What-If Simulation</h3>
+    <p>Test lifestyle changes, diets, and treatments on your virtual twin before committing to them in real life.</p>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-card">
+    <h2>Ready to meet your virtual self?</h2>
+    <p style="margin-bottom: 2rem; color: var(--text-dim);">Join 50,000+ users taking control of their future health today.</p>
+    <a href="auth.html" class="btn btn-primary">Get Started Now</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 DigitalTwin Health. Built with next-gen AI for a healthier future.</p>
+</footer>
+
+</body>
+</html>
